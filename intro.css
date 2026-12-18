@@ -1,0 +1,123 @@
+/* ==========================================================
+   intro.css — заставка «Смертельная битва» (чёрно-золотая тема)
+   Показывается один раз за сессию. Управляется файлом intro.js.
+   Все классы начинаются с mki-, чтобы не пересекаться со style.css.
+   ========================================================== */
+
+.mki, .mki-sound { display: none; }
+html.mki-on .mki { display: block; }
+html.mki-js .mki-sound { display: flex; }
+html.mki-gating .mki-sound { display: none; }
+html.mki-lock { overflow: hidden; }
+
+.mki {
+  position: fixed; inset: 0; z-index: 2000;
+  background: #000; color: #f7f8f8; text-align: center;
+  font-family: 'Russo One', Impact, 'Arial Black', sans-serif;
+}
+.mki.out { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .9s, visibility 0s .9s; }
+.mki-in { position: absolute; inset: 0; overflow: hidden; }
+.mki.run .mki-in { animation: mki-sh .5s 1.3s, mki-sh .4s 3.9s; }
+@keyframes mki-sh { 20% { transform: translate(-8px, 4px); } 40% { transform: translate(8px, -5px); } 60% { transform: translate(-5px, -3px); } 80% { transform: translate(4px, 3px); } }
+
+/* фон: разгорается после раскола */
+.mki-bg { position: absolute; inset: 0; background: #000 center / cover no-repeat; filter: brightness(0); }
+.mki.run .mki-bg { animation: mki-ign 2.6s 1.3s ease-out both; }
+@keyframes mki-ign { 0% { filter: brightness(0); transform: scale(1.25); } 60% { filter: brightness(1.5); } 100% { filter: brightness(1); transform: scale(1); } }
+
+/* искры и золотой дым */
+.mki-ew, .mki-bw, .mki-smk { position: absolute; inset: 0; pointer-events: none; }
+.mki-ew { z-index: 1; } .mki-bw { z-index: 4; }
+.mki-em { position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 50%; background: #f5d28f; box-shadow: 0 0 8px #e6b45b; opacity: 0; }
+.mki.run .mki-em { animation: mki-up linear infinite backwards; }
+@keyframes mki-up { 0% { opacity: 1; } 100% { transform: translateY(-110vh) translateX(30px); opacity: 0; } }
+.mki-smk::before, .mki-smk::after { content: ""; position: absolute; bottom: -20%; width: 55%; height: 70%; background: radial-gradient(closest-side, rgba(230,180,91,.45), transparent); filter: blur(24px); opacity: 0; }
+.mki-smk::before { left: -12%; } .mki-smk::after { right: -12%; }
+.mki.run .mki-smk::before, .mki.run .mki-smk::after { animation: mki-sm 5s 1.6s ease-in-out infinite alternate; }
+.mki.run .mki-smk::after { animation-delay: 2.4s; }
+@keyframes mki-sm { 0% { opacity: 0; transform: translateY(20px) scale(.9); } 100% { opacity: .8; transform: translateY(-30px) scale(1.15); } }
+
+/* название */
+.mki-c { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; }
+.mki-t { opacity: 0; color: #f5d28f; text-shadow: 0 0 18px rgba(230,180,91,.7), 0 3px 0 #5a3d0a; letter-spacing: .06em; font-size: clamp(28px, 7.2vw, 92px); line-height: 1.1; }
+.mki.run .mki-t { animation: mki-slam .7s 3.9s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+@keyframes mki-slam { 0% { opacity: 0; transform: scale(2.4); filter: blur(10px); } 60% { opacity: 1; transform: scale(.95); filter: blur(0); } 100% { opacity: 1; transform: scale(1); } }
+.mki-sub { opacity: 0; margin-top: 14px; font: 600 clamp(11px, 2.2vw, 18px) Inter, system-ui, sans-serif; color: #9aa0a6; letter-spacing: .25em; text-transform: uppercase; }
+.mki.run .mki-sub { animation: mki-fi 1s 4.8s forwards; }
+@keyframes mki-fi { to { opacity: 1; } }
+
+/* раскол экрана */
+.mki-h { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; background: repeating-linear-gradient(45deg, #0a0a0a 0 14px, #141109 14px 28px); }
+.mki-l { left: 0; border-right: 3px solid #e6b45b; box-shadow: 4px 0 24px #e6b45b; }
+.mki-r { right: 0; border-left: 3px solid #e6b45b; }
+.mki.run .mki-l { animation: mki-hl 1.4s 1.3s cubic-bezier(.7, 0, .3, 1) forwards; }
+.mki.run .mki-r { animation: mki-hr 1.4s 1.3s cubic-bezier(.7, 0, .3, 1) forwards; }
+@keyframes mki-hl { to { transform: translateX(-102%); } } @keyframes mki-hr { to { transform: translateX(102%); } }
+.mki-cr { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; z-index: 3; background: #f5d28f; box-shadow: 0 0 20px 6px #e6b45b; transform: scaleY(0); }
+.mki.run .mki-cr { animation: mki-cr 1.2s forwards, mki-fo .3s 1.3s forwards; }
+@keyframes mki-cr { to { transform: scaleY(1); } } @keyframes mki-fo { to { opacity: 0; } }
+
+/* золотые молнии */
+.mki-bo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; filter: drop-shadow(0 0 8px #e6b45b); }
+.mki.run .mki-bo { animation: mki-bo .6s both; }
+@keyframes mki-bo { 0% { opacity: 0; } 6% { opacity: 1; } 14% { opacity: .15; } 24% { opacity: 1; } 50% { opacity: .5; } 100% { opacity: 0; } }
+.mki-bo polyline { fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mki-bo .gw polyline { stroke: #e6b45b; stroke-width: 8; opacity: .85; }
+.mki-bo .co polyline { stroke: #fff6d6; stroke-width: 2; }
+
+/* вспышка при ударе названия */
+.mki-fl { position: absolute; inset: 0; z-index: 6; background: #fff3cf; opacity: 0; pointer-events: none; }
+.mki.run .mki-fl { animation: mki-fl .6s 3.9s; }
+@keyframes mki-fl { 0% { opacity: .9; } 100% { opacity: 0; } }
+
+/* горящий логотип-«загрузка» в правом нижнем углу */
+.mki-lg { position: absolute; right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 3; display: flex; align-items: center; gap: 8px; pointer-events: none; opacity: 0; }
+.mki.run .mki-lg { animation: mki-lgl 5.3s .4s forwards; }
+.mki-lb { font-style: normal; font-size: clamp(10px, 1.6vw, 14px); letter-spacing: .25em; color: #f5d28f; text-shadow: 0 0 8px rgba(230,180,91,.7); animation: mki-lgp 1.2s infinite alternate; }
+.mki-ic { position: relative; width: clamp(80px, 11vw, 140px); aspect-ratio: 480 / 420; }
+.mki-ic b, .mki-ic i { position: absolute; inset: 0; display: block; }
+.mki-ic b { border-radius: 50%; background: radial-gradient(closest-side, rgba(255,170,40,.7), rgba(230,120,20,.25) 55%, transparent); filter: blur(10px); animation: mki-lgg .7s infinite alternate; }
+.mki-ic i { background: url("mk-intro-logo.jpg") center / 100% 100%; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); animation: mki-lgb 1.1s infinite; }
+@keyframes mki-lgl { 0% { opacity: 0; } 10%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mki-lgb { 0% { filter: brightness(.95) contrast(1.05); transform: scale(1); } 18% { filter: brightness(1.4) contrast(1.15); transform: scale(1.03); } 35% { filter: brightness(1.05); transform: scale(1); } 52% { filter: brightness(1.55) contrast(1.2); transform: scale(1.04); } 70% { filter: brightness(1); transform: scale(1.01); } 100% { filter: brightness(1.3); transform: scale(1.02); } }
+@keyframes mki-lgg { 0% { opacity: .5; transform: scale(1.1); } 100% { opacity: 1; transform: scale(1.5); } }
+@keyframes mki-lgp { from { opacity: .45; } to { opacity: 1; } }
+
+/* «Выбери свою судьбу» и кнопка входа */
+.mki-fate { position: absolute; left: 0; right: 0; bottom: 21%; z-index: 3; opacity: 0; color: #e6b45b; text-shadow: 0 0 12px rgba(230,180,91,.6); font-size: clamp(13px, 2.4vw, 24px); letter-spacing: .3em; }
+.mki.run .mki-fate { animation: mki-fi 1s 5.2s forwards; }
+.mki-btn { background: rgba(0,0,0,.6); color: #f5d28f; border: 2px solid #e6b45b; box-shadow: 0 0 18px rgba(230,180,91,.5); padding: 11px 28px; font: 400 clamp(14px, 2.6vw, 20px) 'Russo One', Impact, sans-serif; letter-spacing: .2em; cursor: pointer; }
+.mki-btn:hover, .mki-btn:focus-visible { background: rgba(230,180,91,.2); outline: none; }
+.mki-enter { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); z-index: 7; visibility: hidden; }
+.mki.run .mki-enter { animation: mki-ent .8s 5.7s forwards; }
+@keyframes mki-ent { from { opacity: 0; visibility: visible; } to { opacity: 1; visibility: visible; } }
+.mki-skip { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 10; opacity: 0; pointer-events: none; background: rgba(0,0,0,.55); color: #f7f8f8; border: 1px solid #5a4a22; border-radius: 6px; padding: 7px 12px; font: 600 12px Inter, system-ui, sans-serif; cursor: pointer; }
+.mki.run .mki-skip { opacity: 1; pointer-events: auto; }
+
+/* стартовый экран: выбор «со звуком / без звука» (браузеры не играют звук без клика) */
+.mki-gate { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; background: #000; transition: opacity .35s; }
+.mki.run .mki-gate { opacity: 0; pointer-events: none; }
+.mki-gt { color: #f5d28f; font-size: clamp(22px, 5vw, 46px); letter-spacing: .06em; text-shadow: 0 0 16px rgba(230,180,91,.6); }
+.mki-gs { margin-bottom: 12px; font: 600 clamp(11px, 2vw, 14px) Inter, system-ui, sans-serif; color: #9aa0a6; letter-spacing: .2em; text-transform: uppercase; }
+.mki-gl { background: none; border: 0; color: #9aa0a6; font: 500 13px Inter, system-ui, sans-serif; text-decoration: underline; cursor: pointer; margin-top: 6px; }
+
+/* кнопка музыки на сайте */
+.mki-sound { position: fixed; left: calc(12px + env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 2100; width: 42px; height: 42px; align-items: center; justify-content: center; font-size: 18px; color: #f5d28f; background: rgba(8,9,10,.85); border: 1px solid #e6b45b; border-radius: 50%; cursor: pointer; }
+.mki-sound:hover, .mki-sound:focus-visible { background: rgba(230,180,91,.25); outline: none; }
+
+/* плавное появление сайта после заставки */
+@keyframes mki-nav { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes mki-rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+body.mki-reveal .weeks-navigation { animation: mki-nav .8s .2s both; }
+body.mki-reveal .mk-hero-inner { animation: mki-rise .9s .4s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mki-h, .mki-cr, .mki-bw, .mki-ew, .mki-smk, .mki-lg, .mki-fl { display: none; }
+  .mki .mki-bg { filter: brightness(.8); }
+  .mki.run .mki-in, .mki.run .mki-bg { animation: none; }
+  .mki.run .mki-t { animation: mki-fi .6s .1s forwards; }
+  .mki.run .mki-sub { animation: mki-fi .6s .3s forwards; }
+  .mki.run .mki-fate { animation: mki-fi .6s .5s forwards; }
+  .mki.run .mki-enter { animation: mki-ent .6s .7s forwards; }
+  body.mki-reveal .weeks-navigation, body.mki-reveal .mk-hero-inner { animation: none; }
+}
